@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Diwali Eve Conspiracy: 2005 Delhi Bombings Analysis</title>
+    <style>
+        /* Yellow/Gold Theme - No :root variables */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            width: 100%;
+            background: #b08d00; /* Dark Gold */
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin: 0;
+            margin-right: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+            padding-right: 1rem;
+        }
+
+        .nav-links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            color: #9e7d04; /* Primary Dark Goldenrod */
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ffd600; /* Vivid Yellow Accent */
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #9e7d04;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #ffd600;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.3rem;
+            color: #c49a03; /* Secondary Lighter Gold */
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            color: #9e7d04;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #b08d00;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fffde7; /* Light Yellow Tint */
+        }
+
+        tr:hover {
+            background-color: #fff9c4; /* Hover Yellow Tint */
+        }
+
+        caption {
+            caption-side: top;
+            text-align: left;
+            padding: 0.5rem;
+            font-weight: bold;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #9e7d04;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            background-color: #c49a03;
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background-color: #fffde7;
+            border: 1px solid #fff59d;
+            border-left: 4px solid #ffd600;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .navbar h2 {
+                border-right: none;
+                margin-bottom: 0.5rem;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media print {
+            .navbar, .print-btn {
+                display: none;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+            }
+            body {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+    <div class="container">
+        <!-- Top Navigation Bar -->
+        <nav class="navbar">
+            <h2>Contents</h2>
+            <div class="nav-links-container">
+                <a href="#intro" class="nav-link">1. Intro</a>
+                <a href="#geopolitics" class="nav-link">2. Geopolitics</a>
+                <a href="#anatomy" class="nav-link">3. Anatomy</a>
+                <a href="#victims" class="nav-link">4. Human Cost</a>
+                <a href="#investigation" class="nav-link">5. Investigation</a>
+                <a href="#legal" class="nav-link">6. Legal Odyssey</a>
+                <a href="#diplomacy" class="nav-link">7. Diplomacy</a>
+                <a href="#analysis" class="nav-link">8. Analysis</a>
+                <a href="#conclusion" class="nav-link">9. Conclusion</a>
+                <a href="#appendix" class="nav-link">10. Data</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>The Diwali Eve Conspiracy</h1>
+                <div class="subtitle">A Comprehensive Strategic, Legal, and Geopolitical Analysis of the 2005 Delhi Serial Bombings</div>
+            </header>
+
+            <section id="intro">
+                <h2>1. Introduction: The Geopolitical and Social Atmosphere</h2>
+                <p>The serial bombings that struck New Delhi on October 29, 2005, constitute a watershed event. Occurring on the penultimate evening before Diwali, the attacks targeted the cultural and economic vitality of the Indian capital during a period of cautious diplomatic optimism between India and Pakistan.</p>
+                <div class="highlight-box">
+                    <p>Designed by "Deep State" actors and proxy groups like Lashkar-e-Taiba (LeT), the timing aimed to sabotage the peace process and provoke communal backlash. By targeting bustling markets like Paharganj and Sarojini Nagar, the perpetrators sought to inject fear into the daily rhythm of urban life.</p>
+                </div>
+            </section>
+
+            <section id="geopolitics">
+                <h2>2. The Diplomatic Thaw and the Shadow of Terror</h2>
+                <p>October 2005 saw India and Pakistan engaged in "Composite Dialogue" and cooperating on earthquake relief. Security analysts posit that the bombings were a calculated strike to derail this rapprochement. Domestically, the markets were at their peak festive footfall, ensuring maximum casualties.</p>
+            </section>
+
+            <section id="anatomy">
+                <h2>3. Anatomy of the Attack: Operational Mechanics</h2>
+                
+                <h3>3.1 The Timeline of Terror</h3>
+                <p>The coordinated attacks occurred within a 27-minute window on Saturday evening.</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Time (IST)</th>
+                                <th>Mechanism</th>
+                                <th>Casualties (Approx)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Paharganj</td>
+                                <td>17:38</td>
+                                <td>IED in bag/two-wheeler</td>
+                                <td>18 Dead, ~60 Injured</td>
+                            </tr>
+                            <tr>
+                                <td>Govindpuri</td>
+                                <td>17:50 - 18:05</td>
+                                <td>IED on Bus</td>
+                                <td>0 Dead (Thwarted)</td>
+                            </tr>
+                            <tr>
+                                <td>Sarojini Nagar</td>
+                                <td>18:00</td>
+                                <td>IED near gas cylinders</td>
+                                <td>43 Dead, ~28 Injured</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>3.2 The Govindpuri Anomaly</h3>
+                <p>In a rare instance of civilian interdiction, DTC bus driver Kuldeep Singh and conductor Budh Prakash detected an unclaimed bag. They evacuated passengers and attempted to remove the bomb. The device exploded as Singh threw it out, saving dozens of lives but costing him his eyesight and fingers.</p>
+            </section>
+
+            <section id="victims">
+                <h2>4. The Human Cost: Victims and Trauma</h2>
+                <p>The official death toll stands at approximately 62-67, with over 210 injured. Victims included children, laborers, and entire families shopping for the festival. The plight of living martyrs like Kuldeep Singh, who struggled for medical reimbursement and never saw his son born a month later, highlights gaps in state rehabilitation mechanisms.</p>
+            </section>
+
+            <section id="investigation">
+                <h2>5. The Investigation: Intelligence and the LeT Connection</h2>
+                
+                <h3>5.1 Unmasking the Perpetrators</h3>
+                <p>Initial claims by "Islamic Inquilab Mahaz" were identified as a front for LeT. The breakthrough came via electronic intercepts of calls between Tariq Ahmed Dar in Srinagar and handlers in Pakistan discussing a "Diwali gift."</p>
+
+                <h3>5.2 The Arrests</h3>
+                <p>Police arrested Tariq Ahmed Dar (alleged mastermind/financier), Mohammad Hussain Fazili, and Mohammad Rafiq Shah (alleged planter). The narrative linked them to foreign-based LeT commanders.</p>
+            </section>
+
+            <section id="legal">
+                <h2>6. The Judicial Odyssey: Evidence and Collapse</h2>
+                
+                <h3>6.1 The Critical Failure: Section 65B</h3>
+                <p>The prosecution's case crumbled due to the inadmissibility of electronic evidence (CDRs, intercepts) under Section 65B of the Indian Evidence Act. The police failed to provide mandatory certificates verifying the integrity of the data.</p>
+
+                <h3>6.2 The 2017 Verdict</h3>
+                <p>The Patiala House Court acquitted Mohammad Rafiq Shah (proven alibi) and Mohammad Hussain Fazili due to lack of evidence. Tariq Ahmed Dar was convicted only on terror financing charges (UAPA) but acquitted of the conspiracy to bomb. Having served 11 years, he was released.</p>
+                
+                <h3>6.3 Ongoing Appeals (2025)</h3>
+                <p>As of late 2024, appeals by the State and victims' families are still pending in the Delhi High Court, with hearings scheduled as far out as November 2025.</p>
+            </section>
+
+            <section id="diplomacy">
+                <h2>7. Geopolitical Repercussions</h2>
+                <p>The Indian government exercised strategic restraint, avoiding military mobilization. However, PM Manmohan Singh confronted President Musharraf diplomatically. While the peace process survived momentarily (allowing earthquake relief to continue), the "trust deficit" widened, eventually collapsing after the 2008 Mumbai attacks.</p>
+            </section>
+
+            <section id="analysis">
+                <h2>8. Strategic Analysis: Emerging Trends</h2>
+                <ul>
+                    <li><strong>Shift to Soft Targets:</strong> The attack consolidated LeT's shift to striking economic and civilian hubs, forcing the militarization of public spaces.</li>
+                    <li><strong>Intelligence-Prosecution Gap:</strong> The case highlighted the disconnect between intelligence gathering and legal admissibility, undermining deterrence.</li>
+                </ul>
+            </section>
+
+            <section id="conclusion">
+                <h2>9. Conclusion</h2>
+                <div class="highlight-box">
+                    <p>The 2005 bombings marked the escalation of urban terrorism in India. The acquittal of primary accused after 12 years exposes the costs of flawed investigations. The event serves as a historical pivot, presaging the wave of attacks leading up to 26/11 and highlighting the persistent challenges of counter-terrorism in South Asia.</p>
+                </div>
+            </section>
+
+            <section id="appendix">
+                <h2>10. Appendix: Key Data Points</h2>
+                
+                <div class="table-container">
+                    <h3>The Accused and Verdicts (2017)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role Alleged</th>
+                                <th>Verdict</th>
+                                <th>Current Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tariq Ahmed Dar</td>
+                                <td>Mastermind/Financier</td>
+                                <td>Convicted (Funding only)</td>
+                                <td>Released; Appeal pending (2025).</td>
+                            </tr>
+                            <tr>
+                                <td>Moh. Rafiq Shah</td>
+                                <td>Planter (Govindpuri)</td>
+                                <td>Acquitted</td>
+                                <td>Released; Proven innocent via alibi.</td>
+                            </tr>
+                            <tr>
+                                <td>Moh. Hussain Fazili</td>
+                                <td>Conspirator</td>
+                                <td>Acquitted</td>
+                                <td>Released.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

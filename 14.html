@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Rupture: Pathankot Siege Analysis (2016–2025)</title>
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+     <style>
+        /* Gold Theme applied */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #1a1a1a; /* Main Text Color */
+            background-color: #ffffff; /* Main Background */
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            width: 100%;
+            background: #b08d00; /* Nav Background (Dark Gold) */
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #ffffff; /* Nav Text */
+            margin: 0;
+            margin-right: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+            padding-right: 1rem;
+        }
+
+        .nav-links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9); /* Nav Link Color */
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            color: #9e7d04; /* Primary Color (Dark Goldenrod) */
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .header-meta {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ffd600; /* Accent Color (Vivid Yellow) */
+            padding-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #9e7d04; /* Primary Color */
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #ffd600; /* Accent Color */
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.3rem;
+            color: #c49a03; /* Secondary Color (Lighter Gold) */
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            color: #9e7d04; /* Primary Color */
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #b08d00; /* Table Header (Dark Gold) */
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fffde7; /* Light Yellow Tint */
+        }
+
+        tr:hover {
+            background-color: #fff9c4; /* Slightly Darker Yellow Hover */
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #9e7d04; /* Primary Color */
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            background-color: #c49a03; /* Secondary Color */
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background-color: #fffde7; /* Light Yellow Background */
+            border: 1px solid #fff59d; /* Yellow Border */
+            border-left: 4px solid #ffd600; /* Accent Color */
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .highlight-box h3 {
+            margin-top: 0;
+            color: #9e7d04;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .navbar h2 {
+                border-right: none;
+                margin-bottom: 0.5rem;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media print {
+            .navbar, .print-btn {
+                display: none;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+            }
+            body {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <h2>Pathankot 2016</h2>
+            <div class="nav-links-container">
+                <a href="#executive" class="nav-link"><i class="fas fa-briefcase"></i> Exec</a>
+                <a href="#prelude" class="nav-link"><i class="fas fa-history"></i> Prelude</a>
+                <a href="#infiltration" class="nav-link"><i class="fas fa-route"></i> Infiltration</a>
+                <a href="#dhangu" class="nav-link"><i class="fas fa-fighter-jet"></i> Op Dhangu</a>
+                <a href="#investigation" class="nav-link"><i class="fas fa-search"></i> NIA Probe</a>
+                <a href="#diplomacy" class="nav-link"><i class="fas fa-handshake-slash"></i> Diplomacy</a>
+                <a href="#aftermath" class="nav-link"><i class="fas fa-hourglass-half"></i> Aftermath</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <header>
+                <h1>Strategic Rupture: The Pathankot Siege</h1>
+                <span class="header-meta">Forensic Analysis of the 2016 Air Force Station Attack &bull; Geopolitical Aftershocks</span>
+            </header>
+
+            <!-- 1. Executive Summary -->
+            <section id="executive">
+                <h2>1. Executive Summary</h2>
+                <p>The attack on the Pathankot Air Force Station (AFS) in January 2016 constitutes a seminal event in South Asian asymmetric warfare. Orchestrated by Jaish-e-Mohammed (JeM), the siege was a strategic maneuver designed to fracture the diplomatic rapprochement following PM Modi’s visit to Lahore in December 2015. It followed the "spoiler" phenomenon, aiming to derail peace processes akin to Kargil (1999) and Mumbai (2008).</p>
+                <div class="highlight-box">
+                    <h3>Operational Outcome</h3>
+                    <p>The 80-hour counter-terror operation, <strong>Operation Dhangu</strong>, prevented damage to strategic air assets but resulted in the loss of 7 security personnel. The event shifted India's posture from "strategic restraint" to punitive retaliation.</p>
+                </div>
+            </section>
+
+            <!-- 2. Geopolitical Prelude -->
+            <section id="prelude">
+                <h2>2. The Geopolitical Prelude: Anatomy of a "Spoiler"</h2>
+                <p>To comprehend the attack, one must situate it within the "December Thaw" of 2015. The "Heart of Asia" conference and PM Modi's surprise stopover in Lahore on Dec 25, 2015, created a window of optimism. The Pathankot attack, launched barely a week later, fits the structural logic of the "Deep State" using terror to neutralize civilian peace overtures.</p>
+            </section>
+
+            <!-- 3. Infiltration -->
+            <section id="infiltration">
+                <h2>3. Infiltration & Intelligence Failure</h2>
+                <h3>3.1 The Bamiyal Sector Breach</h3>
+                <p>Terrorists infiltrated through the riverine gaps of the Ravi and Ujh rivers in the Bamiyal sector (Gurdaspur). The NIA recovered Pakistani-manufactured food packets near the Simbal Border Outpost (BOP), confirming the route.</p>
+
+                <h3>3.2 The Hijackings & The "Cry Wolf" Moment</h3>
+                <p>The terrorists hijacked two vehicles:</p>
+                <ul>
+                    <li><strong>Ikagar Singh's Taxi:</strong> The driver was murdered to eliminate a witness.</li>
+                    <li><strong>SP Salwinder Singh's XUV500:</strong> The SP, his friend Rajesh Verma, and cook were abducted. Inexplicably, the SP and cook were released.</li>
+                </ul>
+                <div class="highlight-box">
+                    <h3>Critical Intelligence Delay</h3>
+                    <p>SP Salwinder Singh reported the abduction, but his controversial reputation led police to view it with skepticism (suspecting a drug dispute). This delay allowed the terrorists a 24-hour head start to reach the airbase.</p>
+                </div>
+            </section>
+
+            <!-- 4. Operation Dhangu -->
+            <section id="dhangu">
+                <h2>4. Operation Dhangu: The 80-Hour Siege</h2>
+                <p>The response involved the NSG, Army, Garud Commandos, and DSC.</p>
+                
+                <h3>4.1 The Defense of Assets</h3>
+                <p>On Jan 2, terrorists were detected near the DSC Mess. <strong>Corporal Jagdish Chand</strong> (DSC) wrestled a rifle from a terrorist before being killed. Garud Commando <strong>Gursewak Singh</strong> was martyred holding the cordon, successfully preventing the terrorists from reaching the Technical Area (MiG-21s and attack helicopters).</p>
+
+                <h3>4.2 The IED Trap</h3>
+                <p>During mopping-up on Jan 3, <strong>Lt. Col. Niranjan Kumar</strong> (NSG Bomb Disposal) was martyred when a booby-trapped body detonated. This highlighted the high level of JeM "tradecraft."</p>
+            </section>
+
+            <!-- 5. Investigation -->
+            <section id="investigation">
+                <h2>5. The Investigation: NIA & The Charge Sheet</h2>
+                <p>The NIA traced the conspiracy to JeM leadership in Pakistan.</p>
+                <ul>
+                    <li><strong>A-1:</strong> Masood Azhar (Chief)</li>
+                    <li><strong>A-2:</strong> Rauf Asghar (Operational Commander)</li>
+                    <li><strong>A-3:</strong> Shahid Latif (Handler)</li>
+                </ul>
+                <p><strong>SP Salwinder Singh Exonerated:</strong> Polygraph tests cleared him of terror links, attributing his release to luck, though he was later convicted in unrelated criminal cases.</p>
+            </section>
+
+            <!-- 6. Diplomacy -->
+            <section id="diplomacy">
+                <h2>6. The Diplomatic Gamble: The JIT Betrayal</h2>
+                <p>In a bold move, India allowed a Pakistani Joint Investigation Team (JIT), including an ISI officer, to visit the airbase. The move backfired when the JIT returned to Pakistan and leaked a report calling the attack a "false flag" operation by India. This betrayal ended the "Comprehensive Bilateral Dialogue."</p>
+            </section>
+
+            <!-- 7. Aftermath -->
+            <section id="aftermath">
+                <h2>7. Strategic Consequences & Legacy (2016–2025)</h2>
+                <h3>7.1 Philip Campose Committee</h3>
+                <p>The committee recommended the <strong>Comprehensive Integrated Border Management System (CIBMS)</strong>, including laser walls for riverine gaps and thermal imagers, acknowledging the perimeter vulnerabilities.</p>
+
+                <h3>7.2 The Long Shadow</h3>
+                <p>The legacy of Pathankot evolved into covert warfare. In October 2023, key handler <strong>Shahid Latif</strong> was assassinated in a mosque in Pakistan. By 2025, the conflict shifted to information warfare with "Operation Sindoor" narratives dominating social media.</p>
+            </section>
+
+            <!-- Data Appendix -->
+            <section>
+                <h2>Data Appendix</h2>
+                
+                <h3>Table 1: The Pathankot Martyrs</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Unit</th>
+                                <th>Circumstances</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Subedar Major Fateh Singh</td>
+                                <td>DSC</td>
+                                <td>Killed in initial firing; Commonwealth Medalist.</td>
+                            </tr>
+                            <tr>
+                                <td>Corporal Gursewak Singh</td>
+                                <td>IAF (Garud)</td>
+                                <td>Martyred holding the cordon.</td>
+                            </tr>
+                            <tr>
+                                <td>Lt. Col. Niranjan Kumar</td>
+                                <td>NSG</td>
+                                <td>Martyred by IED during sanitization.</td>
+                            </tr>
+                            <tr>
+                                <td>Sepoy Jagdish Chand</td>
+                                <td>DSC</td>
+                                <td>Killed after wrestling rifle from terrorist (Kirti Chakra).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Table 2: NIA Findings vs. Pakistan JIT Claims</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>NIA Conclusion (India)</th>
+                                <th>JIT Claim (Pakistan - Leaked)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Attackers</strong></td>
+                                <td>4 Pakistani Nationals (JeM)</td>
+                                <td>"False Flag" / No evidence of infiltration</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Origin</strong></td>
+                                <td>Bamiyal Sector (Simbal BOP)</td>
+                                <td>Staged by India</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Evidence</strong></td>
+                                <td>DNA, Food Packets, Call Intercepts</td>
+                                <td>Dismissed as insufficient</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Print Report
+    </button>
+
+</body>
+</html>

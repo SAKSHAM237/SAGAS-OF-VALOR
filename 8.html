@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Siege of Sansad: 2001 Parliament Attack Analysis</title>
+    <style>
+        /* Red Theme - No :root variables */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            width: 100%;
+            background: #d32f2f; /* Red 700 */
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin: 0;
+            margin-right: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+            padding-right: 1rem;
+        }
+
+        .nav-links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255,255,255,0.9);
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            color: #d32f2f; /* Primary Red */
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #ff1744; /* Vivid Red Accent */
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h2 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #d32f2f;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #ff1744;
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 1.3rem;
+            color: #b71c1c; /* Darker Red for subheads */
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            color: #d32f2f;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #d32f2f;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ffebee; /* Red 50 */
+        }
+
+        tr:hover {
+            background-color: #ffcdd2; /* Red 100 */
+        }
+
+        caption {
+            caption-side: top;
+            text-align: left;
+            padding: 0.5rem;
+            font-weight: bold;
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            background-color: #b71c1c;
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background-color: #ffebee;
+            border: 1px solid #ef9a9a;
+            border-left: 4px solid #d32f2f;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .navbar h2 {
+                border-right: none;
+                margin-bottom: 0.5rem;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media print {
+            .navbar, .print-btn {
+                display: none;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+            }
+            body {
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+    <div class="container">
+        <!-- Top Navigation Bar -->
+        <nav class="navbar">
+            <h2>Contents</h2>
+            <div class="nav-links-container">
+                <a href="#intro" class="nav-link">1. Intro</a>
+                <a href="#anatomy" class="nav-link">2. The Attack</a>
+                <a href="#martyrs" class="nav-link">3. Human Toll</a>
+                <a href="#investigation" class="nav-link">4. Investigation</a>
+                <a href="#judicial" class="nav-link">5. Judicial</a>
+                <a href="#parakram" class="nav-link">6. Parakram</a>
+                <a href="#reforms" class="nav-link">7. Reforms</a>
+                <a href="#controversy" class="nav-link">8. Controversies</a>
+                <a href="#conclusion" class="nav-link">9. Conclusion</a>
+                <a href="#appendix" class="nav-link">10. Timeline</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>The Siege of Sansad</h1>
+                <div class="subtitle">A Comprehensive Strategic, Legal, and Geopolitical Analysis of the December 13, 2001 Indian Parliament Attack</div>
+            </header>
+
+            <section id="intro">
+                <h2>1. Introduction: The Assault on Indian Sovereignty</h2>
+                <p>The attack on the Indian Parliament on December 13, 2001, represents a seminal event in the modern history of South Asia. It was an event of singular audacity; unlike previous insurgent activities confined to the conflict-ridden zones of Jammu and Kashmir, this was a direct, decapitating strike aimed at the legislative heart of the world's largest democracy.</p>
+                <div class="highlight-box">
+                    <p>Occurring in the immediate shadow of the September 11 attacks, the Parliament attack acted as a catalyst that internationalized the Indo-Pakistani conflict, transforming it from a territorial dispute over Kashmir into a flashpoint in the global "War on Terror."</p>
+                </div>
+
+                <h3>1.1 The Geopolitical Precursors</h3>
+                <p>The attack was the culmination of a rapidly escalating series of provocations, including the 1999 Kargil War and the IC-814 hijacking. Crucially, the October 1, 2001 car bomb at the J&K Legislative Assembly served as a tactical dress rehearsal for the assault on New Delhi.</p>
+            </section>
+
+            <section id="anatomy">
+                <h2>2. Anatomy of the Attack: December 13, 2001</h2>
+                
+                <h3>2.1 The Infiltration Mechanics</h3>
+                <p>At approximately 11:30 AM, a white Hindustan Ambassador car (DL-3C J-1527) entered the Parliament House complex. Camouflaged with a red beacon and a forged Ministry of Home Affairs sticker, it carried five terrorists armed with AK-47s, grenade launchers, and RDX.</p>
+
+                <h3>2.2 The Collision and Firefight</h3>
+                <p>The stealth approach was disrupted when the car collided with the Vice President's escort vehicle. Realizing their cover was blown, the terrorists abandoned the vehicle and opened fire. They were engaged by the Parliament Security Service and CRPF.</p>
+
+                <h3>2.3 The Failed Decapitation</h3>
+                <p>Security personnel like Constable Kamlesh Kumari and J.P. Yadav played pivotal roles in sealing the building gates and raising the alarm. One terrorist detonated his suicide vest prematurely near the gate. By 12:30 PM, all five attackers were neutralized, preventing a massacre inside the building.</p>
+            </section>
+
+            <section id="martyrs">
+                <h2>3. The Human Toll: Martyrs and Casualties</h2>
+                <p>While the political objective failed, the attack exacted a severe toll on the security personnel who formed the human shield around the Parliament. Nine brave individuals lost their lives.</p>
+
+                <div class="table-container">
+                    <h3>Table 1: Profiles of the Fallen Heroes</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Force/Unit</th>
+                                <th>Circumstances of Death</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Smt. Kamlesh Kumari</td>
+                                <td>CRPF</td>
+                                <td>The first to spot the terrorists; shot while raising the alarm. Posthumously awarded Ashok Chakra.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri J.P. Yadav</td>
+                                <td>Parliament Security</td>
+                                <td>Killed while closing Gate No. 11 to block terrorist entry. Posthumously awarded Ashok Chakra.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Matbar Singh Negi</td>
+                                <td>Parliament Security</td>
+                                <td>Killed in the crossfire while protecting the building perimeter.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Nanak Chand</td>
+                                <td>Delhi Police</td>
+                                <td>Member of the Vice President's security detail; killed in the gunfight.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Rampal</td>
+                                <td>Delhi Police</td>
+                                <td>Member of the Vice President's security detail; killed in action.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Om Prakash</td>
+                                <td>Delhi Police</td>
+                                <td>Member of the Vice President's security detail; killed in action.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Bijender Singh</td>
+                                <td>Delhi Police</td>
+                                <td>Member of the Vice President's security detail; killed in action.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Ghanshyam</td>
+                                <td>Delhi Police</td>
+                                <td>Member of the Vice President's security detail; killed in action.</td>
+                            </tr>
+                            <tr>
+                                <td>Shri Desh Raj</td>
+                                <td>CPWD (Gardener)</td>
+                                <td>Caught in the crossfire while tending to the lawns.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="investigation">
+                <h2>4. The Investigation: Unraveling the Conspiracy</h2>
+                <p>The investigation, led by the Delhi Police Special Cell, identified the five slain terrorists as Pakistani nationals (Hamza, Haider, Rana, Raja, Mohammed). Electronic evidence (SIM cards, laptops) linked them to a local support network.</p>
+                
+                <h3>4.2 The Arrests</h3>
+                <p>Four individuals were arrested for providing logistical support:</p>
+                <ul>
+                    <li><strong>Mohammad Afzal Guru:</strong> A surrendered JKLF militant accused of coordinating logistics.</li>
+                    <li><strong>Shaukat Hussain Guru:</strong> Afzal's cousin.</li>
+                    <li><strong>S.A.R. Geelani:</strong> A Delhi University lecturer (later acquitted).</li>
+                    <li><strong>Afsan Guru:</strong> Shaukat's wife (later acquitted).</li>
+                </ul>
+            </section>
+
+            <section id="judicial">
+                <h2>5. The Judicial Odyssey</h2>
+                
+                <h3>5.1 The Verdicts</h3>
+                <p>The case moved from POTA Court to the Supreme Court. In 2005, the Supreme Court acquitted S.A.R. Geelani and Afsan Guru. Shaukat Hussain's sentence was commuted. However, the death sentence of Mohammad Afzal Guru was confirmed, with the court citing the need to satisfy the "collective conscience" of the society.</p>
+
+                <h3>5.2 The Execution</h3>
+                <p>On February 9, 2013, in a secretive operation named "Operation Three Star," Afzal Guru was hanged at Tihar Jail. His execution remains a polarized chapter in Indian judicial history.</p>
+            </section>
+
+            <section id="parakram">
+                <h2>6. Operation Parakram: The Brink of Nuclear War</h2>
+                <p>Viewing the attack as an act of war, India ordered a full-scale military mobilization codenamed <strong>Operation Parakram</strong>. It was the largest buildup since 1971, involving 500,000 troops.</p>
+
+                <h3>6.2 The Cost of Coercive Diplomacy</h3>
+                <p>The standoff lasted 10 months. While it forced General Musharraf to publicly renounce terrorism (January 2002 speech), the operation cost India 798 soldiers (due to accidents and mining) and an estimated $3 billion.</p>
+            </section>
+
+            <section id="reforms">
+                <h2>7. Institutional and Legislative Reforms</h2>
+                
+                <h3>7.1 Security Overhaul</h3>
+                <p>A Joint Parliamentary Committee review led to technological upgrades (boom barriers, RFID) and the professionalization of the Parliament Security Service. The "layered security" concept was strictly enforced.</p>
+
+                <h3>7.2 Legislative Legacy</h3>
+                <p>The attack provided momentum for the draconian <strong>POTA (Prevention of Terrorism Act)</strong> in 2002. Although repealed in 2004, its provisions were absorbed into the UAPA.</p>
+            </section>
+
+            <section id="controversy">
+                <h2>8. Controversies and Unresolved Questions</h2>
+                <p>The arrest of J&K DSP Davinder Singh in 2020 reignited allegations made by Afzal Guru regarding Singh's role in the 2001 conspiracy. Additionally, the security breach on December 13, 2023, where protesters released smoke canisters in the Lok Sabha, underscored persistent vulnerabilities.</p>
+            </section>
+
+            <section id="conclusion">
+                <h2>9. Conclusion</h2>
+                <div class="highlight-box">
+                    <p>The attack on the Indian Parliament ended the era of "innocence" regarding state-sponsored terrorism. Its legacy is visible in the fortified architecture of government buildings, stringent anti-terror laws, and the "zero tolerance" diplomatic stance towards Pakistan. The lessons of 2001 remain stark: in the age of fidayeen terror, the price of liberty is eternal vigilance.</p>
+                </div>
+            </section>
+
+            <section id="appendix">
+                <h2>10. Appendix A: Comparative Timeline</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event</th>
+                                <th>Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Oct 1, 2001</td>
+                                <td>J&K Assembly Bombing</td>
+                                <td>Precursor to the Parliament attack; 38 killed.</td>
+                            </tr>
+                            <tr>
+                                <td>Dec 13, 2001</td>
+                                <td>Parliament Attack</td>
+                                <td>5 terrorists killed; 9 martyrs; India mobilizes troops.</td>
+                            </tr>
+                            <tr>
+                                <td>Dec 18, 2001</td>
+                                <td>Operation Parakram Begins</td>
+                                <td>Largest military mobilization since 1971.</td>
+                            </tr>
+                            <tr>
+                                <td>Jan 12, 2002</td>
+                                <td>Musharraf's Speech</td>
+                                <td>Pakistan bans JeM/LeT under pressure; war averted.</td>
+                            </tr>
+                            <tr>
+                                <td>Aug 4, 2005</td>
+                                <td>Supreme Court Verdict</td>
+                                <td>Afzal Guru death sentence confirmed.</td>
+                            </tr>
+                            <tr>
+                                <td>Feb 9, 2013</td>
+                                <td>Afzal Guru Executed</td>
+                                <td>Hanged in Tihar Jail; buried inside.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
