@@ -7,7 +7,6 @@
     <title>SAGAS OF VALOR</title>
 
     <style>
-        /* Global Reset */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -18,54 +17,58 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f4f9;
             color: #333;
-            padding-bottom: 50px;
+            position: relative;
         }
 
-        /* Header Styling */
+        .dark-mode-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            z-index: 100;
+        }
+
         .header {
             text-align: center;
             padding: 40px 20px;
         }
 
         .header h1 {
-            font-size: 3.5rem; /* Slightly larger for the new epic title */
-            color: #8B0000; /* Dark Red to match the theme */
-            margin-bottom: 30px; /* Increased margin to fit the underline */
+            font-size: 3.5rem;
+            color: #8B0000;
+            margin-bottom: 30px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-weight: 800;
-            position: relative; /* Needed for the underline positioning */
-            display: inline-block; /* Ensures underline matches text width */
+            position: relative;
+            display: inline-block;
         }
 
-        /* Custom Underline with Shadow */
         .header h1::after {
             content: "";
             position: absolute;
             left: 0;
-            bottom: -10px; /* Distance below text */
+            bottom: -10px;
             width: 100%;
-            height: 5px; /* Thickness of the line */
-            background-color: black; /* Black Color */
-            box-shadow: 0 4px 15px red; /* Red Shadow */
+            height: 5px;
+            background-color: black;
+            box-shadow: 0 4px 15px red;
             border-radius: 2px;
         }
 
-        /* FLEX LAYOUT (Replaced Grid) 
-           This allows items of variable widths to flow naturally without gaps or overlap.
-        */
         .mg {
             display: flex;
-            flex-wrap: wrap; /* Allows items to wrap to next line */
-            justify-content: center; /* Centers items in the row */
-            gap: 50px; /* Generous gap for the large shadows */
-            max-width: 1600px; /* Increased width to allow big cards to sit side-by-side */
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            max-width: 1600px;
             margin: 0 auto;
-            padding: 40px 20px;
-            align-items: flex-start; /* Aligns tops of cards */
+            padding: 40px 20px 80px 20px;
+            align-items: flex-start;
         }
 
-        /* Individual Card Styling */
         .card {
             background-color: #fff;
             border-radius: 8px;
@@ -74,79 +77,34 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            
-            /* IMPORTANT: Ensures cards don't overflow small mobile screens */
             max-width: 90vw; 
-            flex-shrink: 0; /* Prevents cards from getting squashed */
+            flex-shrink: 0;
         }
 
-        /* The Gradient Shadow Effect */
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: -1; 
-            border-radius: 8px;
-            filter: blur(15px); /* Increased blur for bigger cards */
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
-        }
-
-        /* --- TIER 1: Rank 1-4 (High Priority) --- 
-           Size: 1.5x (Base 300px * 1.5 = 450px)
-           Border: 6px Dark Red 
-           Shadow: Dark Red & Black */
         .tier-1 {
             width: 450px;
-            z-index: 10;
             border: 6px solid #8B0000;
         }
-        .tier-1::before {
-            background: linear-gradient(135deg, #8B0000, #000000);
-            top: -8px; left: -8px; right: -8px; bottom: -8px;
-        }
 
-        /* --- TIER 2: Rank 5-11 (Mid Priority) --- 
-           Size: 1.3x (Base 300px * 1.3 = 390px)
-           Border: 4px Red
-           Shadow: Red & Grey */
         .tier-2 {
             width: 390px;
-            z-index: 5;
             border: 4px solid #FF0000;
         }
-        .tier-2::before {
-            background: linear-gradient(135deg, #FF0000, #808080);
-            top: -5px; left: -5px; right: -5px; bottom: -5px;
-        }
 
-        /* --- TIER 3: Rank 12-19 (Standard Priority) --- 
-           Size: Base (300px)
-           Border: 3px Gold/Yellow
-           Shadow: Red & Yellow */
         .tier-3 {
             width: 300px;
-            z-index: 1;
             border: 3px solid #FFD700;
         }
-        .tier-3::before {
-            background: linear-gradient(135deg, #FF0000, #FFFF00);
-            opacity: 0.6;
-        }
 
-        /* Hover Effect */
         .card:hover {
             transform: translateY(-8px);
-            z-index: 20;
         }
 
-        /* Link Wrapper */
         .card a {
             display: block;
             flex-grow: 1;
         }
 
-        /* Image Styling */
         .card img {
             width: 100%;
             height: auto;
@@ -155,7 +113,6 @@
             border-radius: 2px 2px 0 0; 
         }
 
-        /* Caption Styling */
         .caption {
             padding: 15px;
             border-top: 1px solid #eee;
@@ -179,10 +136,95 @@
             padding: 2px 8px;
             border-radius: 4px;
         }
+
+        .student-footer {
+            background-color: #000;
+            color: #0f0;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 4px solid #0f0;
+            margin-top: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .student-details {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #050505;
+            padding: 20px;
+            border-radius: 4px;
+            border: 1px solid #0f0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            position: relative;
+        }
+
+        .student-details h2 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            color: #0f0;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px #0f0;
+        }
+        
+        .student-details h2::before {
+            content: ">_ ";
+            color: #0f0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 1rem;
+            border-bottom: 1px dashed #005500;
+            padding-bottom: 4px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #00cc00;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #0f0;
+            text-shadow: 0 0 2px #0f0;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 0.7rem;
+            color: #004d00;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 500px) {
+            .info-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .dark-mode-btn {
+                position: static;
+                display: block;
+                width: max-content;
+                margin: 20px auto 0;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <a href="https://saksham237.github.io/SAGAS-OF-VALOR/dark.html" class="dark-mode-btn">DARK MODE</a>
 
     <div class="header">
         <h1>SAGAS OF VALOR</h1>
@@ -190,9 +232,8 @@
 
     <div class="mg">
 
-        <!-- 1. 1947 Gulmarg (Rank 2 -> Tier 1) -->
         <div class="card tier-1">
-            <a href="https://ibb.co/B5sx0VZT" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/1.gulmarg.html" target="_blank">
                 <img src="https://i.ibb.co/4nNGhZT4/Operation-Gulmarg-Invasion-of-J-K.png" alt="Operation Gulmarg">
             </a>
             <div class="caption">
@@ -201,9 +242,8 @@
             </div>
         </div>
 
-        <!-- 2. 1965 War (Rank 5 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/gF9PJh8J" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/2.%201965%20War.html" target="_blank">
                 <img src="https://i.ibb.co/YTQyhwSh/The-1965-War.png" alt="The 1965 War">
             </a>
             <div class="caption">
@@ -212,9 +252,8 @@
             </div>
         </div>
 
-        <!-- 3. 1971 Bangladesh (Rank 1 -> Tier 1) -->
         <div class="card tier-1">
-            <a href="https://ibb.co/wFWdbXZn" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/3.html" target="_blank">
                 <img src="https://i.ibb.co/Zp8fwPRQ/The-Bangladesh-Liberation-War.png" alt="Bangladesh Liberation War">
             </a>
             <div class="caption">
@@ -223,9 +262,8 @@
             </div>
         </div>
 
-        <!-- 4. 1993 Mumbai (Rank 7 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/fYWT7H2y" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/4.html" target="_blank">
                 <img src="https://i.ibb.co/HDy9QqVb/1993-Mumbai-Serial-Bombings.png" alt="1993 Mumbai Bombings">
             </a>
             <div class="caption">
@@ -234,9 +272,8 @@
             </div>
         </div>
 
-        <!-- 5. 1999 Kargil (Rank 6 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/9mpRHM0Z" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/5.html" target="_blank">
                 <img src="https://i.ibb.co/bj6p5fVb/Kargil-War-1999.png" alt="Kargil War">
             </a>
             <div class="caption">
@@ -245,9 +282,8 @@
             </div>
         </div>
 
-        <!-- 6. 2000 Red Fort (Rank 19 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/7J5VmSt4" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/6.html" target="_blank">
                 <img src="https://i.ibb.co/d0q6Yf4g/Red-Fort-Attack-2000.png" alt="Red Fort Attack">
             </a>
             <div class="caption">
@@ -256,9 +292,9 @@
             </div>
         </div>
 
-        <!-- 7. 2001 J&K Assembly (Rank 16 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/7JskRpJj" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/7.html" target="_blank">
+                <img src="https://i.ibb.co/7JskRpJj" target="_blank">
                 <img src="https://i.ibb.co/tMVLx2MQ/J-K-Assembly-Bombing.png" alt="J&K Assembly Bombing">
             </a>
             <div class="caption">
@@ -267,9 +303,9 @@
             </div>
         </div>
 
-        <!-- 8. 2001 Parliament (Rank 8 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/8nLHyXK3" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/8.html" target="_blank">
+                <img src="https://i.ibb.co/8nLHyXK3" target="_blank">
                 <img src="https://i.ibb.co/j9PSCH6K/Parliament-Attack-Op-Parakram.png" alt="Parliament Attack">
             </a>
             <div class="caption">
@@ -278,9 +314,9 @@
             </div>
         </div>
 
-        <!-- 9. 2002 Kaluchak (Rank 15 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/SwLCvzkN" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/9.html" target="_blank">
+                <img src="https://i.ibb.co/SwLCvzkN" target="_blank">
                 <img src="https://i.ibb.co/0ywbJx0q/Kaluchak-Army-Camp-Attack.png" alt="Kaluchak Attack">
             </a>
             <div class="caption">
@@ -289,9 +325,9 @@
             </div>
         </div>
 
-        <!-- 10. 2002 Akshardham (Rank 14 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/pBm3CXQQ" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/10.html" target="_blank">
+                <img src="https://i.ibb.co/pBm3CXQQ" target="_blank">
                 <img src="https://i.ibb.co/67d46s88/Akshardham-Temple-Attack.png" alt="Akshardham Temple Attack">
             </a>
             <div class="caption">
@@ -300,9 +336,9 @@
             </div>
         </div>
 
-        <!-- 11. 2005 Delhi (Rank 13 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/zTZkf8v7" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/11.html" target="_blank">
+                <img src="https://i.ibb.co/zTZkf8v7" target="_blank">
                 <img src="https://i.ibb.co/sdqB35Y6/2005-Delhi-Diwali-Bombings.png" alt="Delhi Diwali Bombings">
             </a>
             <div class="caption">
@@ -311,9 +347,9 @@
             </div>
         </div>
 
-        <!-- 12. 2006 Mumbai Train (Rank 10 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/nNRdbsZr" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/12.html" target="_blank">
+                <img src="https://i.ibb.co/nNRdbsZr" target="_blank">
                 <img src="https://i.ibb.co/mVSZGC1J/2006-Mumbai-Train-Bombings.png" alt="Mumbai Train Bombings">
             </a>
             <div class="caption">
@@ -322,9 +358,9 @@
             </div>
         </div>
 
-        <!-- 13. 2008 26/11 (Rank 4 -> Tier 1) -->
         <div class="card tier-1">
-            <a href="https://ibb.co/NdDskG9C" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/13.html" target="_blank">
+                <img src="https://i.ibb.co/NdDskG9C" target="_blank">
                 <img src="https://i.ibb.co/pBVxskfw/2611-Mumbai-Attacks.png" alt="26/11 Mumbai Attacks">
             </a>
             <div class="caption">
@@ -333,9 +369,9 @@
             </div>
         </div>
 
-        <!-- 14. 2016 Pathankot (Rank 17 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/tTH9TvKc" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/14.html" target="_blank">
+                <img src="https://i.ibb.co/tTH9TvKc" target="_blank">
                 <img src="https://i.ibb.co/nNwFNYmf/Pathankot-Airbase-Attack.png" alt="Pathankot Attack">
             </a>
             <div class="caption">
@@ -344,9 +380,9 @@
             </div>
         </div>
 
-        <!-- 15. 2016 Uri (Rank 12 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/FqwQSM7j" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/15.html" target="_blank">
+                <img src="https://i.ibb.co/FqwQSM7j" target="_blank">
                 <img src="https://i.ibb.co/LhtTLWp2/Uri-Base-Attack.png" alt="Uri Base Attack">
             </a>
             <div class="caption">
@@ -355,9 +391,9 @@
             </div>
         </div>
 
-        <!-- 16. 2019 Pulwama (Rank 9 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/tp3V6TCk" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/16.html" target="_blank">
+                <img src="https://i.ibb.co/tp3V6TCk" target="_blank">
                 <img src="https://i.ibb.co/GQFzD4PB/Pulwama-Balakot-Crisis.png" alt="Pulwama & Balakot">
             </a>
             <div class="caption">
@@ -366,9 +402,9 @@
             </div>
         </div>
 
-        <!-- 17. 2024 Reasi (Rank 18 -> Tier 3) -->
         <div class="card tier-3">
-            <a href="https://ibb.co/My6tykKv" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/17.html" target="_blank">
+                <img src="https://i.ibb.co/My6tykKv" target="_blank">
                 <img src="https://i.ibb.co/4wdXwRCq/Reasi-Pilgrim-Bus-Attack.png" alt="Reasi Pilgrim Bus Attack">
             </a>
             <div class="caption">
@@ -377,9 +413,9 @@
             </div>
         </div>
 
-        <!-- 18. 2025 Pahalgam (Rank 11 -> Tier 2) -->
         <div class="card tier-2">
-            <a href="https://ibb.co/XZ0HNvrY" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/18.html" target="_blank">
+                <img src="https://i.ibb.co/XZ0HNvrY" target="_blank">
                 <img src="https://i.ibb.co/4Zvk95n1/Pahalgam-Tourist-a2025.png" alt="Pahalgam Tourist Massacre">
             </a>
             <div class="caption">
@@ -388,9 +424,9 @@
             </div>
         </div>
 
-        <!-- 19. 2025 Sindoor (Rank 3 -> Tier 1) -->
         <div class="card tier-1">
-            <a href="https://ibb.co/0pXYdgzr" target="_blank">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/19.html" target="_blank">
+                <img src="https://i.ibb.co/0pXYdgzr" target="_blank">
                 <img src="https://i.ibb.co/RpZCdPnw/Operation-Sindoor-The-4-Day-War.png" alt="Operation Sindoor">
             </a>
             <div class="caption">
@@ -400,6 +436,30 @@
         </div>
 
     </div>
+
+    <div class="student-footer">
+        <div class="student-details">
+            <h2>Project Submission</h2>
+            <div class="info-row">
+                <span class="info-label">Name:</span>
+                <span class="info-value">SAKSHAM SHARMA</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Class:</span>
+                <span class="info-value">CSE DS-3</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Admission No:</span>
+                <span class="info-value">2025B15410239</span>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            [ ! ] NOTE: Information sourced from internet. Content may vary from actual records. <br>
+            Created for Personal College HTML Project Only.
+        </div>
+    </div>
+
 </body>
 
 </html>

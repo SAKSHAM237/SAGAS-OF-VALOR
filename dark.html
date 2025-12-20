@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAGAS OF VALOR</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            color: #e0e0e0;
+            position: relative;
+        }
+
+        .dark-mode-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #ff4d4d;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 100%;
+            height: 5px;
+            background-color: #e0e0e0;
+            box-shadow: 0 4px 15px red;
+            border-radius: 2px;
+        }
+
+        .mg {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+            align-items: flex-start;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: visible; 
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-width: 90vw; 
+            flex-shrink: 0;
+        }
+
+        .tier-1 {
+            width: 450px;
+            border: 6px solid #8B0000;
+        }
+
+        .tier-2 {
+            width: 390px;
+            border: 4px solid #FF0000;
+        }
+
+        .tier-3 {
+            width: 300px;
+            border: 3px solid #FFD700;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card a {
+            display: block;
+            flex-grow: 1;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 2px 2px 0 0; 
+            opacity: 0.9;
+        }
+
+        .card:hover img {
+            opacity: 1;
+        }
+
+        .caption {
+            padding: 15px;
+            border-top: 1px solid #333;
+            background-color: #1e1e1e;
+            border-radius: 0 0 4px 4px;
+            flex-shrink: 0;
+        }
+
+        .caption h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .caption span {
+            font-size: 0.85rem;
+            color: #ff9999;
+            font-weight: bold;
+            display: inline-block;
+            background: #4a0000;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .student-footer {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: auto;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+        }
+
+        .student-details {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #252526;
+            padding: 20px 30px;
+            border-radius: 6px;
+            border: 1px solid #3e3e42;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            position: relative;
+            text-align: left;
+        }
+
+        .student-details h2 {
+            font-size: 1.1rem;
+            text-transform: none;
+            color: #dcdcaa;
+            margin-bottom: 10px;
+            letter-spacing: normal;
+            text-shadow: none;
+            border-bottom: none;
+        }
+        
+        .student-details h2::before {
+            content: "class ";
+            color: #569cd6;
+        }
+        
+        .student-details h2::after {
+            content: " {";
+            color: #d4d4d4;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 0.95rem;
+            border-bottom: none;
+            padding-left: 20px;
+        }
+
+        .info-label {
+            font-weight: normal;
+            color: #9cdcfe;
+            margin-right: 10px;
+        }
+        
+        .info-label::after {
+            content: ":";
+            color: #d4d4d4;
+        }
+
+        .info-value {
+            font-weight: normal;
+            color: #ce9178;
+        }
+        
+        .info-value::before {
+            content: '"';
+        }
+        .info-value::after {
+            content: '";';
+            color: #d4d4d4;
+        }
+        
+        .student-details::after {
+            content: "}";
+            display: block;
+            color: #d4d4d4;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #6a9955;
+            text-transform: none;
+            letter-spacing: normal;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-style: italic;
+        }
+        
+        .disclaimer::before {
+            content: "/* ";
+        }
+        .disclaimer::after {
+            content: " */";
+        }
+
+        @media (max-width: 500px) {
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .dark-mode-btn {
+                position: static;
+                display: block;
+                width: max-content;
+                margin: 20px auto 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="https://saksham237.github.io/SAGAS-OF-VALOR/" class="dark-mode-btn">LIGHT MODE</a>
+
+    <div class="header">
+        <h1>SAGAS OF VALOR</h1>
+    </div>
+
+    <div class="mg">
+
+        <div class="card tier-1">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/1.gulmarg.html" target="_blank">
+                <img src="https://i.ibb.co/4nNGhZT4/Operation-Gulmarg-Invasion-of-J-K.png" alt="Operation Gulmarg">
+            </a>
+            <div class="caption">
+                <span>1947</span>
+                <h3>Operation Gulmarg (Invasion of J&K)</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/2.%201965%20War.html" target="_blank">
+                <img src="https://i.ibb.co/YTQyhwSh/The-1965-War.png" alt="The 1965 War">
+            </a>
+            <div class="caption">
+                <span>1965</span>
+                <h3>The 1965 War</h3>
+            </div>
+        </div>
+
+        <div class="card tier-1">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/3.html" target="_blank">
+                <img src="https://i.ibb.co/Zp8fwPRQ/The-Bangladesh-Liberation-War.png" alt="Bangladesh Liberation War">
+            </a>
+            <div class="caption">
+                <span>1971</span>
+                <h3>The Bangladesh Liberation War</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/4.html" target="_blank">
+                <img src="https://i.ibb.co/HDy9QqVb/1993-Mumbai-Serial-Bombings.png" alt="1993 Mumbai Bombings">
+            </a>
+            <div class="caption">
+                <span>1993</span>
+                <h3>Mumbai Serial Bombings</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/5.html" target="_blank">
+                <img src="https://i.ibb.co/bj6p5fVb/Kargil-War-1999.png" alt="Kargil War">
+            </a>
+            <div class="caption">
+                <span>1999</span>
+                <h3>Kargil War</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/6.html" target="_blank">
+                <img src="https://i.ibb.co/d0q6Yf4g/Red-Fort-Attack-2000.png" alt="Red Fort Attack">
+            </a>
+            <div class="caption">
+                <span>2000</span>
+                <h3>Red Fort Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/7.html" target="_blank">
+                <img src="https://i.ibb.co/7JskRpJj" target="_blank">
+                <img src="https://i.ibb.co/tMVLx2MQ/J-K-Assembly-Bombing.png" alt="J&K Assembly Bombing">
+            </a>
+            <div class="caption">
+                <span>2001</span>
+                <h3>J&K Assembly Bombing</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/8.html" target="_blank">
+                <img src="https://i.ibb.co/8nLHyXK3" target="_blank">
+                <img src="https://i.ibb.co/j9PSCH6K/Parliament-Attack-Op-Parakram.png" alt="Parliament Attack">
+            </a>
+            <div class="caption">
+                <span>2001</span>
+                <h3>Parliament Attack (Op Parakram)</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/9.html" target="_blank">
+                <img src="https://i.ibb.co/SwLCvzkN" target="_blank">
+                <img src="https://i.ibb.co/0ywbJx0q/Kaluchak-Army-Camp-Attack.png" alt="Kaluchak Attack">
+            </a>
+            <div class="caption">
+                <span>2002</span>
+                <h3>Kaluchak Army Camp Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/10.html" target="_blank">
+                <img src="https://i.ibb.co/pBm3CXQQ" target="_blank">
+                <img src="https://i.ibb.co/67d46s88/Akshardham-Temple-Attack.png" alt="Akshardham Temple Attack">
+            </a>
+            <div class="caption">
+                <span>2002</span>
+                <h3>Akshardham Temple Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/11.html" target="_blank">
+                <img src="https://i.ibb.co/zTZkf8v7" target="_blank">
+                <img src="https://i.ibb.co/sdqB35Y6/2005-Delhi-Diwali-Bombings.png" alt="Delhi Diwali Bombings">
+            </a>
+            <div class="caption">
+                <span>2005</span>
+                <h3>2005 Delhi Diwali Bombings</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/12.html" target="_blank">
+                <img src="https://i.ibb.co/nNRdbsZr" target="_blank">
+                <img src="https://i.ibb.co/mVSZGC1J/2006-Mumbai-Train-Bombings.png" alt="Mumbai Train Bombings">
+            </a>
+            <div class="caption">
+                <span>2006</span>
+                <h3>2006 Mumbai Train Bombings</h3>
+            </div>
+        </div>
+
+        <div class="card tier-1">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/13.html" target="_blank">
+                <img src="https://i.ibb.co/NdDskG9C" target="_blank">
+                <img src="https://i.ibb.co/pBVxskfw/2611-Mumbai-Attacks.png" alt="26/11 Mumbai Attacks">
+            </a>
+            <div class="caption">
+                <span>2008</span>
+                <h3>26/11 Mumbai Attacks</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/14.html" target="_blank">
+                <img src="https://i.ibb.co/tTH9TvKc" target="_blank">
+                <img src="https://i.ibb.co/nNwFNYmf/Pathankot-Airbase-Attack.png" alt="Pathankot Attack">
+            </a>
+            <div class="caption">
+                <span>2016</span>
+                <h3>Pathankot Airbase Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/15.html" target="_blank">
+                <img src="https://i.ibb.co/FqwQSM7j" target="_blank">
+                <img src="https://i.ibb.co/LhtTLWp2/Uri-Base-Attack.png" alt="Uri Base Attack">
+            </a>
+            <div class="caption">
+                <span>2016</span>
+                <h3>Uri Base Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/16.html" target="_blank">
+                <img src="https://i.ibb.co/tp3V6TCk" target="_blank">
+                <img src="https://i.ibb.co/GQFzD4PB/Pulwama-Balakot-Crisis.png" alt="Pulwama & Balakot">
+            </a>
+            <div class="caption">
+                <span>2019</span>
+                <h3>Pulwama & Balakot Crisis</h3>
+            </div>
+        </div>
+
+        <div class="card tier-3">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/17.html" target="_blank">
+                <img src="https://i.ibb.co/My6tykKv" target="_blank">
+                <img src="https://i.ibb.co/4wdXwRCq/Reasi-Pilgrim-Bus-Attack.png" alt="Reasi Pilgrim Bus Attack">
+            </a>
+            <div class="caption">
+                <span>2024</span>
+                <h3>Reasi Pilgrim Bus Attack</h3>
+            </div>
+        </div>
+
+        <div class="card tier-2">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/18.html" target="_blank">
+                <img src="https://i.ibb.co/XZ0HNvrY" target="_blank">
+                <img src="https://i.ibb.co/4Zvk95n1/Pahalgam-Tourist-a2025.png" alt="Pahalgam Tourist Massacre">
+            </a>
+            <div class="caption">
+                <span>2025</span>
+                <h3>Pahalgam Tourist Massacre</h3>
+            </div>
+        </div>
+
+        <div class="card tier-1">
+            <a href="https://saksham237.github.io/SAGAS-OF-VALOR/19.html" target="_blank">
+                <img src="https://i.ibb.co/0pXYdgzr" target="_blank">
+                <img src="https://i.ibb.co/RpZCdPnw/Operation-Sindoor-The-4-Day-War.png" alt="Operation Sindoor">
+            </a>
+            <div class="caption">
+                <span>2025</span>
+                <h3>Operation Sindoor (The 4-Day War)</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="student-footer">
+        <div class="student-details">
+            <h2>Project_Submission</h2>
+            <div class="info-row">
+                <span class="info-label">Name</span>
+                <span class="info-value">SAKSHAM SHARMA</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Class</span>
+                <span class="info-value">CSE DS-3</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Admission_No</span>
+                <span class="info-value">2025B15410239</span>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            NOTE: Information sourced from internet. Content may vary from actual records. <br>
+            Created for Personal College HTML Project Only.
+        </div>
+    </div>
+
+</body>
+
+</html>
